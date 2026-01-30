@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="LLM Sustainability Analyzer - Estimate energy, CO₂, and water usage of AI prompts across different language models">
+    <meta name="keywords" content="LLM, sustainability, carbon footprint, AI, energy consumption, climate tech">
+    <title>EcoPrompt | LLM Sustainability Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+        <div class="floating-orb orb-4"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <span class="leaf">🌱</span>
+                <span class="lightning">⚡</span>
+            </div>
+            <div class="logo-text">
+                <h1>EcoPrompt</h1>
+                <span class="tagline">LLM Sustainability Analyzer</span>
+            </div>
+        </div>
+        <nav class="nav">
+            <a href="#about" class="nav-link">About</a>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="sun-icon">☀️</span>
+                <span class="moon-icon">🌙</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Left Panel - Input Section -->
+        <section class="input-panel">
+            <div class="panel-header">
+                <h2>Analyze Your Prompt</h2>
+                <p>Enter your AI prompt and select a model to calculate environmental impact</p>
+            </div>
+
+            <!-- Model Selector -->
+            <div class="model-selector">
+                <label for="modelSelect">Select AI Model</label>
+                <div class="model-grid">
+                    <button class="model-card active animate-card" data-model="gpt5" data-energy="0.35">
+                        <div class="model-glow"></div>
+                        <div class="model-icon bounce-in">🧠</div>
+                        <div class="model-info">
+                            <span class="model-name">GPT-5</span>
+                            <span class="model-company">OpenAI</span>
+                        </div>
+                        <div class="model-energy">0.35 Wh/1K</div>
+                    </button>
+                    <button class="model-card animate-card" data-model="claude" data-energy="0.25">
+                        <div class="model-glow"></div>
+                        <div class="model-icon bounce-in">🤖</div>
+                        <div class="model-info">
+                            <span class="model-name">Claude 3.5</span>
+                            <span class="model-company">Anthropic</span>
+                        </div>
+                        <div class="model-energy">0.25 Wh/1K</div>
+                    </button>
+                    <button class="model-card animate-card" data-model="gemini" data-energy="0.22">
+                        <div class="model-glow"></div>
+                        <div class="model-icon bounce-in">✨</div>
+                        <div class="model-info">
+                            <span class="model-name">Gemini 2.0</span>
+                            <span class="model-company">Google</span>
+                        </div>
+                        <div class="model-energy">0.22 Wh/1K</div>
+                    </button>
+                    <button class="model-card animate-card" data-model="llama" data-energy="0.15">
+                        <div class="model-glow"></div>
+                        <div class="model-icon bounce-in">🦙</div>
+                        <div class="model-info">
+                            <span class="model-name">Llama 3.1</span>
+                            <span class="model-company">Meta</span>
+                        </div>
+                        <div class="model-energy">0.15 Wh/1K</div>
+                    </button>
+                    <button class="model-card animate-card" data-model="mistral" data-energy="0.12">
+                        <div class="model-glow"></div>
+                        <div class="model-icon bounce-in">🌊</div>
+                        <div class="model-info">
+                            <span class="model-name">Mistral Large</span>
+                            <span class="model-company">Mistral AI</span>
+                        </div>
+                        <div class="model-energy">0.12 Wh/1K</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Prompt Input -->
+            <div class="prompt-section">
+                <label for="promptInput">Your Prompt</label>
+                <div class="prompt-container">
+                    <textarea id="promptInput"
+                        placeholder="Enter your AI prompt here...
+
+Example: Explain quantum computing in simple terms for a beginner, including its potential applications in medicine and finance."
+                        rows="6"></textarea>
+                    <div class="prompt-stats">
+                        <span id="charCount" class="stat-animate">0 characters</span>
+                        <span id="wordCount" class="stat-animate">0 words</span>
+                        <span id="tokenEstimate" class="stat-animate">~0 tokens</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analyze Button -->
+            <button class="analyze-btn" id="analyzeBtn">
+                <span class="btn-icon">🔍</span>
+                <span class="btn-text">Analyze Environmental Impact</span>
+                <div class="btn-loader"></div>
+            </button>
+
+            <!-- NLP Prompt Optimizer Section -->
+            <div class="optimizer-section" id="optimizerSection">
+                <div class="optimizer-header">
+                    <h3>🧠 AI Prompt Optimizer</h3>
+                    <span class="optimizer-badge">NLP Powered</span>
+                </div>
+
+                <div class="optimizer-content" id="optimizerContent">
+                    <p class="optimizer-intro">Our NLP engine analyzes your prompt for verbosity, redundancy, and
+                        inefficiency to suggest an optimized version.</p>
+                </div>
+
+                <!-- Optimization Results (hidden by default) -->
+                <div class="optimization-results" id="optimizationResults" style="display: none;">
+                    <!-- Analysis Scores -->
+                    <div class="analysis-scores">
+                        <div class="score-item">
+                            <span class="score-label">Complexity</span>
+                            <div class="score-bar">
+                                <div class="score-fill" id="complexityScore"></div>
+                            </div>
+                            <span class="score-value" id="complexityValue">0</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Redundancy</span>
+                            <div class="score-bar">
+                                <div class="score-fill" id="redundancyScore"></div>
+                            </div>
+                            <span class="score-value" id="redundancyValue">0%</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Filler Words</span>
+                            <div class="score-bar">
+                                <div class="score-fill" id="fillerScore"></div>
+                            </div>
+                            <span class="score-value" id="fillerValue">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Before/After Comparison -->
+                    <div class="prompt-comparison">
+                        <div class="comparison-column original">
+                            <div class="comparison-header">
+                                <span>❌ Original</span>
+                                <span class="token-count" id="originalTokenCount">0 tokens</span>
+                            </div>
+                            <div class="comparison-text" id="originalPromptDisplay"></div>
+                        </div>
+                        <div class="comparison-arrow">→</div>
+                        <div class="comparison-column optimized">
+                            <div class="comparison-header">
+                                <span>✅ Optimized</span>
+                                <span class="token-count" id="optimizedTokenCount">0 tokens</span>
+                            </div>
+                            <div class="comparison-text" id="optimizedPromptDisplay"></div>
+                        </div>
+                    </div>
+
+                    <!-- Savings Display -->
+                    <div class="savings-display">
+                        <h4>🌱 Environmental Savings</h4>
+                        <div class="savings-grid">
+                            <div class="saving-item">
+                                <span class="saving-icon">🔢</span>
+                                <span class="saving-value" id="tokensSaved">0</span>
+                                <span class="saving-label">Tokens Saved</span>
+                            </div>
+                            <div class="saving-item">
+                                <span class="saving-icon">⚡</span>
+                                <span class="saving-value" id="energySaved">0 Wh</span>
+                                <span class="saving-label">Energy Saved</span>
+                            </div>
+                            <div class="saving-item">
+                                <span class="saving-icon">🌫️</span>
+                                <span class="saving-value" id="co2Saved">0 g</span>
+                                <span class="saving-label">CO₂ Saved</span>
+                            </div>
+                            <div class="saving-item">
+                                <span class="saving-icon">💧</span>
+                                <span class="saving-value" id="waterSaved">0 mL</span>
+                                <span class="saving-label">Water Saved</span>
+                            </div>
+                        </div>
+                        <div class="savings-percentage">
+                            <span id="savingsPercentage">0%</span> reduction in environmental impact!
+                        </div>
+                    </div>
+
+                    <!-- Apply Button -->
+                    <button class="apply-optimization-btn" id="applyOptimizationBtn">
+                        <span>✨ Apply Optimized Prompt</span>
+                    </button>
+                </div>
+
+                <!-- NLP Suggestions -->
+                <div class="nlp-suggestions" id="nlpSuggestions" style="display: none;">
+                    <h4>🔍 NLP Analysis Insights</h4>
+                    <div class="nlp-suggestions-list" id="nlpSuggestionsList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel - Results Section -->
+        <section class="results-panel" id="resultsPanel">
+            <div class="panel-header">
+                <h2>Environmental Impact</h2>
+                <p>Real-time sustainability metrics for your AI usage</p>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="metrics-grid">
+                <!-- Energy Metric -->
+                <div class="metric-card energy">
+                    <div class="metric-icon">⚡</div>
+                    <div class="metric-content">
+                        <span class="metric-label">Energy Used</span>
+                        <div class="metric-value-container">
+                            <span class="metric-value" id="energyValue">0.000</span>
+                            <span class="metric-unit">Wh</span>
+                        </div>
+                        <div class="metric-bar">
+                            <div class="metric-bar-fill" id="energyBar"></div>
+                        </div>
+                        <span class="metric-comparison" id="energyComparison">—</span>
+                    </div>
+                </div>
+
+                <!-- CO2 Metric -->
+                <div class="metric-card co2">
+                    <div class="metric-icon">🌫️</div>
+                    <div class="metric-content">
+                        <span class="metric-label">CO₂ Emissions</span>
+                        <div class="metric-value-container">
+                            <span class="metric-value" id="co2Value">0.000</span>
+                            <span class="metric-unit">g</span>
+                        </div>
+                        <div class="metric-bar">
+                            <div class="metric-bar-fill" id="co2Bar"></div>
+                        </div>
+                        <span class="metric-comparison" id="co2Comparison">—</span>
+                    </div>
+                </div>
+
+                <!-- Water Metric -->
+                <div class="metric-card water">
+                    <div class="metric-icon">💧</div>
+                    <div class="metric-content">
+                        <span class="metric-label">Water Usage</span>
+                        <div class="metric-value-container">
+                            <span class="metric-value" id="waterValue">0.000</span>
+                            <span class="metric-unit">mL</span>
+                        </div>
+                        <div class="metric-bar">
+                            <div class="metric-bar-fill" id="waterBar"></div>
+                        </div>
+                        <span class="metric-comparison" id="waterComparison">—</span>
+                    </div>
+                </div>
+
+                <!-- Token Count -->
+                <div class="metric-card tokens">
+                    <div class="metric-icon">🔢</div>
+                    <div class="metric-content">
+                        <span class="metric-label">Total Tokens</span>
+                        <div class="metric-value-container">
+                            <span class="metric-value" id="tokenValue">0</span>
+                            <span class="metric-unit">tokens</span>
+                        </div>
+                        <div class="token-breakdown">
+                            <span>Input: <strong id="inputTokens">0</strong></span>
+                            <span>Output: <strong id="outputTokens">0</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Agent Section -->
+            <div class="ai-agent-section" id="aiAgentSection">
+                <div class="agent-header">
+                    <div class="agent-avatar" id="agentAvatar">
+                        <div class="avatar-ring"></div>
+                        <span class="avatar-emoji">🤖</span>
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <div class="agent-info">
+                        <span class="agent-name">EcoBot</span>
+                        <span class="agent-status">AI Sustainability Advisor</span>
+                    </div>
+                </div>
+                <div class="agent-message" id="agentMessage">
+                    <p class="message-content">👋 Hello! I'm EcoBot, your AI sustainability advisor. Enter a prompt
+                        above and I'll analyze its environmental impact and suggest greener alternatives!</p>
+                </div>
+            </div>
+
+            <!-- Suggestions Section -->
+            <div class="suggestions-section" id="suggestionsSection">
+                <h3>💡 Green Recommendations</h3>
+                <div class="suggestions-list" id="suggestionsList">
+                    <div class="suggestion-card">
+                        <span class="suggestion-icon">🎯</span>
+                        <div class="suggestion-content">
+                            <strong>Optimize your prompt</strong>
+                            <p>Enter a prompt to get personalized suggestions</p>
+                        </div>
+                    </div>
+                </div>
+        </section>
+    </main>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="section-container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Why This Matters</h2>
+                    <p>As AI becomes increasingly integrated into our daily lives, understanding its environmental
+                        footprint is crucial. Every prompt we send consumes energy, generates CO₂, and uses water for
+                        data center cooling.</p>
+                    <p>EcoPrompt helps developers, researchers, and everyday users make informed decisions about their
+                        AI usage by providing transparent, research-based estimates of environmental impact.</p>
+                    <div class="stats-row">
+                        <div class="stat">
+                            <span class="stat-value">6%</span>
+                            <span class="stat-label">Global electricity used by data centers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">500mL</span>
+                            <span class="stat-label">Water per 10-50 GPT-4 prompts</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">2-3x</span>
+                            <span class="stat-label">More energy than traditional search</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="earth-container">
+                        <div class="earth">🌍</div>
+                        <div class="orbit orbit-1">
+                            <span>⚡</span>
+                        </div>
+                        <div class="orbit orbit-2">
+                            <span>💧</span>
+                        </div>
+                        <div class="orbit orbit-3">
+                            <span>🌿</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span>🌱</span>
+                <span>EcoPrompt</span>
+            </div>
+            <p>Built with 💚 for a sustainable AI future</p>
+            <div class="footer-links">
+                <a href="#">GitHub</a>
+                <a href="#">Research</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="nlp-optimizer.js"></script>
+    <script src="animations.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
